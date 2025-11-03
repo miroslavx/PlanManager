@@ -1,0 +1,152 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:PlanManager.ViewModels"
+             xmlns:res="clr-namespace:PlanManager.Resources.Localization"
+             x:Class="PlanManager.Views.SettingsPage"
+             x:DataType="vm:SettingsViewModel"
+             x:Name="page"
+             Shell.NavBarIsVisible="False">
+
+	<Grid RowDefinitions="Auto,*">
+
+		<!-- Шапка -->
+		<Grid Grid.Row="0"
+              x:Name="headerGrid"
+              Padding="15,10">
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition Width="Auto"/>
+				<ColumnDefinition Width="*"/>
+			</Grid.ColumnDefinitions>
+
+			<Button Grid.Column="0"
+                    x:Name="backButton"
+                    Text="←"
+                    FontSize="28"
+                    FontFamily="STKooperativ"
+                    BackgroundColor="Transparent"
+                    WidthRequest="50"/>
+
+			<Label Grid.Column="1"
+                   x:Name="headerLabel"
+                   Text="{x:Static res:AppResources.Settings}"
+                   FontFamily="STKooperativ"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   VerticalOptions="Center"
+                   TextTransform="Uppercase"/>
+		</Grid>
+
+		<!-- Настройки -->
+		<ScrollView Grid.Row="1"
+                    x:Name="scrollView"
+                    Padding="20">
+			<VerticalStackLayout Spacing="25">
+
+				<!-- Язык -->
+				<Frame x:Name="languageFrame"
+                       Padding="15"
+                       CornerRadius="0"
+                       HasShadow="False">
+					<VerticalStackLayout Spacing="10">
+						<Label x:Name="languageLabel"
+                               Text="{x:Static res:AppResources.Language}"
+                               FontFamily="STKooperativ"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextTransform="Uppercase"/>
+
+						<Picker x:Name="languagePicker"
+                               ItemsSource="{Binding Languages}"
+                               SelectedItem="{Binding SelectedLanguage}"
+                               FontFamily="STKooperativ"
+                               FontSize="18"/>
+					</VerticalStackLayout>
+				</Frame>
+
+				<!-- Тема -->
+				<Frame x:Name="themeFrame"
+                       Padding="15"
+                       CornerRadius="0"
+                       HasShadow="False">
+					<VerticalStackLayout Spacing="10">
+						<Label x:Name="themeLabel"
+                               Text="{x:Static res:AppResources.Theme}"
+                               FontFamily="STKooperativ"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextTransform="Uppercase"/>
+
+						<Picker x:Name="themePicker"
+                               ItemsSource="{Binding Themes}"
+                               SelectedItem="{Binding SelectedTheme}"
+                               FontFamily="STKooperativ"
+                               FontSize="18"/>
+					</VerticalStackLayout>
+				</Frame>
+
+				<!-- Сортировка -->
+				<Frame x:Name="sortFrame"
+                       Padding="15"
+                       CornerRadius="0"
+                       HasShadow="False">
+					<VerticalStackLayout Spacing="10">
+						<Label x:Name="sortLabel"
+                               Text="{x:Static res:AppResources.SortOrder}"
+                               FontFamily="STKooperativ"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextTransform="Uppercase"/>
+
+						<Picker x:Name="sortPicker"
+                               ItemsSource="{Binding SortOrders}"
+                               SelectedItem="{Binding SelectedSortOrder}"
+                               FontFamily="STKooperativ"
+                               FontSize="18"/>
+					</VerticalStackLayout>
+				</Frame>
+
+				<!-- Звук -->
+				<Frame x:Name="soundFrame"
+                       Padding="15"
+                       CornerRadius="0"
+                       HasShadow="False">
+					<Grid ColumnDefinitions="*,Auto">
+						<Label Grid.Column="0"
+                               x:Name="soundLabel"
+                               Text="{x:Static res:AppResources.SoundEnabled}"
+                               FontFamily="STKooperativ"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               VerticalOptions="Center"
+                               TextTransform="Uppercase"/>
+
+						<Switch Grid.Column="1"
+                               x:Name="soundSwitch"
+                               IsToggled="{Binding SoundEnabled}"/>
+					</Grid>
+				</Frame>
+
+				<!-- Декоративные элементы -->
+				<Grid x:Name="decorGrid"
+                      ColumnDefinitions="*,*,*"
+                      ColumnSpacing="10"
+                      HeightRequest="80"
+                      Margin="0,30,0,0">
+					<BoxView x:Name="decor1" Grid.Column="0"/>
+					<BoxView x:Name="decor2" Grid.Column="1"/>
+					<BoxView x:Name="decor3" Grid.Column="2"/>
+				</Grid>
+
+				<Label Text="ПЛАНИРОВЩИК / PLAN MANAGER / PLAANIKORRALDAJA"
+                       x:Name="footerLabel"
+                       FontFamily="STKooperativ"
+                       FontSize="10"
+                       HorizontalTextAlignment="Center"
+                       Margin="0,20,0,40"/>
+
+			</VerticalStackLayout>
+		</ScrollView>
+
+	</Grid>
+</ContentPage>

@@ -1,0 +1,199 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:PlanManager.ViewModels"
+             xmlns:res="clr-namespace:PlanManager.Resources.Localization"
+             x:Class="PlanManager.Views.TaskDetailPage"
+             x:DataType="vm:TaskDetailViewModel"
+             x:Name="page"
+             Shell.NavBarIsVisible="False">
+
+	<Grid RowDefinitions="Auto,*,Auto">
+
+		<!-- Шапка -->
+		<Grid Grid.Row="0"
+              x:Name="headerGrid"
+              Padding="15,10">
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition Width="Auto"/>
+				<ColumnDefinition Width="*"/>
+			</Grid.ColumnDefinitions>
+
+			<Button Grid.Column="0"
+                    x:Name="backButton"
+                    Text="←"
+                    FontSize="28"
+                    FontFamily="STKooperativ"
+                    BackgroundColor="Transparent"
+                    Command="{Binding CancelCommand}"
+                    WidthRequest="50"/>
+
+			<Label Grid.Column="1"
+                   x:Name="headerLabel"
+                   Text="{x:Static res:AppResources.TaskDetails}"
+                   FontFamily="STKooperativ"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   VerticalOptions="Center"
+                   TextTransform="Uppercase"/>
+		</Grid>
+
+		<!-- Форма -->
+		<ScrollView Grid.Row="1"
+                    x:Name="scrollView"
+                    Padding="20">
+			<VerticalStackLayout Spacing="20">
+
+				<!-- Заголовок задачи -->
+				<Frame x:Name="titleFrame"
+                       Padding="0"
+                       CornerRadius="0"
+                       HasShadow="False">
+					<VerticalStackLayout>
+						<Label x:Name="titleLabel"
+                               Text="{x:Static res:AppResources.Title}"
+                               FontFamily="STKooperativ"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               Margin="10,10,10,5"
+                               TextTransform="Uppercase"/>
+
+						<Entry x:Name="titleEntry"
+                               Text="{Binding TaskTitle}"
+                               FontFamily="STKooperativ"
+                               FontSize="18"
+                               BackgroundColor="Transparent"
+                               Margin="10,0,10,10"/>
+					</VerticalStackLayout>
+				</Frame>
+
+				<!-- Описание -->
+				<Frame x:Name="descFrame"
+                       Padding="0"
+                       CornerRadius="0"
+                       HasShadow="False">
+					<VerticalStackLayout>
+						<Label x:Name="descLabel"
+                               Text="{x:Static res:AppResources.Description}"
+                               FontFamily="STKooperativ"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               Margin="10,10,10,5"
+                               TextTransform="Uppercase"/>
+
+						<Editor x:Name="descEditor"
+                                Text="{Binding Description}"
+                                FontFamily="STKooperativ"
+                                FontSize="16"
+                                BackgroundColor="Transparent"
+                                HeightRequest="120"
+                                Margin="10,0,10,10"/>
+					</VerticalStackLayout>
+				</Frame>
+
+				<!-- Дата и время -->
+				<Frame x:Name="dateFrame"
+                       Padding="0"
+                       CornerRadius="0"
+                       HasShadow="False">
+					<VerticalStackLayout>
+						<Label x:Name="dateLabel"
+                               Text="{x:Static res:AppResources.DueDate}"
+                               FontFamily="STKooperativ"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               Margin="10,10,10,5"
+                               TextTransform="Uppercase"/>
+
+						<DatePicker x:Name="datePicker"
+                                   Date="{Binding DueDate}"
+                                   FontFamily="STKooperativ"
+                                   FontSize="16"
+                                   BackgroundColor="Transparent"
+                                   Margin="10,0,10,10"/>
+					</VerticalStackLayout>
+				</Frame>
+
+				<!-- Приоритет -->
+				<Frame x:Name="priorityFrame"
+                       Padding="0"
+                       CornerRadius="0"
+                       HasShadow="False">
+					<VerticalStackLayout>
+						<Label x:Name="priorityLabel"
+                               Text="{x:Static res:AppResources.Priority}"
+                               FontFamily="STKooperativ"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               Margin="10,10,10,5"
+                               TextTransform="Uppercase"/>
+
+						<Picker x:Name="priorityPicker"
+                               ItemsSource="{Binding Priorities}"
+                               SelectedItem="{Binding Priority}"
+                               FontFamily="STKooperativ"
+                               FontSize="16"
+                               BackgroundColor="Transparent"
+                               Margin="10,0,10,10"/>
+					</VerticalStackLayout>
+				</Frame>
+
+				<!-- Статус выполнения -->
+				<Grid ColumnDefinitions="Auto,*"
+                      Padding="10">
+					<CheckBox Grid.Column="0"
+                             x:Name="completedCheckbox"
+                             IsChecked="{Binding IsCompleted}"/>
+
+					<Label Grid.Column="1"
+                           x:Name="completedLabel"
+                           Text="{x:Static res:AppResources.Completed}"
+                           FontFamily="STKooperativ"
+                           FontSize="16"
+                           VerticalOptions="Center"
+                           Margin="10,0,0,0"
+                           TextTransform="Uppercase"/>
+				</Grid>
+
+				<!-- Декоративные элементы -->
+				<Grid ColumnDefinitions="*,Auto,*"
+                      HeightRequest="4"
+                      Margin="0,20,0,0">
+					<BoxView x:Name="decor1" Grid.Column="0"/>
+					<BoxView x:Name="decor2" Grid.Column="1" WidthRequest="40"/>
+					<BoxView x:Name="decor3" Grid.Column="2"/>
+				</Grid>
+
+			</VerticalStackLayout>
+		</ScrollView>
+
+		<!-- Кнопки сохранения/отмены -->
+		<Grid Grid.Row="2"
+              ColumnDefinitions="*,*"
+              ColumnSpacing="0">
+
+			<Button Grid.Column="0"
+                    x:Name="saveButton"
+                    Text="{x:Static res:AppResources.Save}"
+                    FontFamily="STKooperativ"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    Command="{Binding SaveCommand}"
+                    HeightRequest="60"
+                    CornerRadius="0"
+                    TextTransform="Uppercase"/>
+
+			<Button Grid.Column="1"
+                    x:Name="cancelButton"
+                    Text="{x:Static res:AppResources.Cancel}"
+                    FontFamily="STKooperativ"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    Command="{Binding CancelCommand}"
+                    HeightRequest="60"
+                    CornerRadius="0"
+                    TextTransform="Uppercase"/>
+		</Grid>
+
+	</Grid>
+</ContentPage>

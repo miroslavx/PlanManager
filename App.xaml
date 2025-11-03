@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:PlanManager"
+             xmlns:converters="clr-namespace:PlanManager.Converters"
+             x:Class="PlanManager.App">
+    <Application.Resources>
+        <ResourceDictionary>
+
+            <!-- Converters -->
+            <converters:BoolToTextDecorationConverter x:Key="BoolToTextDecorationConverter"/>
+            <converters:StringNotEmptyConverter x:Key="StringNotEmptyConverter"/>
+
+            <!-- Colors - Light Theme -->
+            <Color x:Key="PrimaryLight">#FF0000</Color>
+            <Color x:Key="SecondaryLight">#000000</Color>
+            <Color x:Key="BackgroundLight">#FFFFFF</Color>
+            <Color x:Key="TextLight">#000000</Color>
+            <Color x:Key="CardLight">#F0F0F0</Color>
+
+            <!-- Colors - Dark Theme -->
+            <Color x:Key="PrimaryDark">#990000</Color>
+            <Color x:Key="SecondaryDark">#FFFFFF</Color>
+            <Color x:Key="BackgroundDark">#1A1A1A</Color>
+            <Color x:Key="TextDark">#FFFFFF</Color>
+            <Color x:Key="CardDark">#2A2A2A</Color>
+
+            <!-- Styles - ШРИФТ ЗАМЕНЁН -->
+            <Style TargetType="Label">
+                <Setter Property="FontFamily" Value="STKooperativ"/>
+                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextLight}, Dark={StaticResource TextDark}}"/>
+            </Style>
+
+            <Style TargetType="Entry">
+                <Setter Property="FontFamily" Value="STKooperativ"/>
+                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextLight}, Dark={StaticResource TextDark}}"/>
+            </Style>
+
+            <Style TargetType="Editor">
+                <Setter Property="FontFamily" Value="STKooperativ"/>
+                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextLight}, Dark={StaticResource TextDark}}"/>
+            </Style>
+
+            <Style TargetType="Picker">
+                <Setter Property="FontFamily" Value="STKooperativ"/>
+                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextLight}, Dark={StaticResource TextDark}}"/>
+            </Style>
+
+            <Style TargetType="Button">
+                <Setter Property="FontFamily" Value="STKooperativ"/>
+                <Setter Property="FontAttributes" Value="Bold"/>
+                <Setter Property="TextTransform" Value="Uppercase"/>
+            </Style>
+
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
