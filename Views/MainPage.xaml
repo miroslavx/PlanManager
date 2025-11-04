@@ -11,7 +11,7 @@
 
     <Grid RowDefinitions="Auto,*,Auto">
 
-        <!-- Шапка в стиле Windows Phone + авангард -->
+        <!-- Шапка -->
         <Grid Grid.Row="0" 
               x:Name="headerGrid"
               Padding="15,10">
@@ -47,8 +47,7 @@
                      x:Name="refreshView">
 
             <CollectionView ItemsSource="{Binding Tasks}"
-                           SelectedItem="{Binding SelectedTask}"
-                           SelectionMode="Single"
+                           SelectionMode="None"
                            x:Name="tasksCollectionView">
 
                 <CollectionView.EmptyView>
@@ -72,81 +71,115 @@
                 <CollectionView.ItemTemplate>
                     <DataTemplate x:DataType="models:TodoTask">
                         <SwipeView>
-                            <!-- Свайп влево - удалить -->
+
+                            <!-- Свайп НАПРАВО - EDIT (синяя кнопка слева) -->
+                            <SwipeView.LeftItems>
+                                <SwipeItems Mode="Reveal">
+                                    <SwipeItem Text="EDIT"
+                                              BackgroundColor="#0077FF"
+                                              Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MainViewModel}}, Path=OpenTaskDetailCommand}"
+                                              CommandParameter="{Binding .}">
+                                        <SwipeItem.IconImageSource>
+                                            <FontImageSource Glyph="✎"
+                                                           FontFamily="STKooperativ"
+                                                           Size="32"
+                                                           Color="White"/>
+                                        </SwipeItem.IconImageSource>
+                                    </SwipeItem>
+                                </SwipeItems>
+                            </SwipeView.LeftItems>
+
+                            <!-- Свайп НАЛЕВО - DELETE (красная кнопка справа) -->
                             <SwipeView.RightItems>
-                                <SwipeItems>
-                                    <SwipeItem Text="{x:Static res:AppResources.Delete}"
+                                <SwipeItems Mode="Reveal">
+                                    <SwipeItem Text="DEL"
                                               BackgroundColor="#FF0000"
                                               Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MainViewModel}}, Path=DeleteTaskCommand}"
-                                              CommandParameter="{Binding .}"/>
+                                              CommandParameter="{Binding .}">
+                                        <SwipeItem.IconImageSource>
+                                            <FontImageSource Glyph="✕"
+                                                           FontFamily="STKooperativ"
+                                                           Size="32"
+                                                           Color="White"/>
+                                        </SwipeItem.IconImageSource>
+                                    </SwipeItem>
                                 </SwipeItems>
                             </SwipeView.RightItems>
 
                             <!-- Карточка задачи -->
-                            <Frame Padding="15,10"
-                                   Margin="10,5"
-                                   CornerRadius="0"
-                                   HasShadow="False"
-                                   x:Name="taskCard">
+                            <Grid Padding="15,10"
+                                  Margin="10,5"
+                                  BackgroundColor="{AppThemeBinding Light=#F5F5F5, Dark=#2A2A2A}">
 
-                                <Grid RowDefinitions="Auto,Auto,Auto"
-                                      ColumnDefinitions="Auto,*,Auto">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
 
-                                    <!-- Кнопка статуса -->
-                                    <Button Grid.Row="0" Grid.Column="0"
-                                           Text="{Binding StatusIcon}"
-                                           FontSize="28"
-                                           FontFamily="STKooperativ"
-                                           BackgroundColor="Transparent"
-                                           TextColor="{Binding PriorityColor}"
-                                           WidthRequest="50"
-                                           HeightRequest="50"
-                                           Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MainViewModel}}, Path=ToggleCompleteCommand}"
-                                           CommandParameter="{Binding .}"/>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
 
-                                    <!-- Заголовок -->
-                                    <Label Grid.Row="0" Grid.Column="1"
-                                          Text="{Binding Title}"
-                                          FontFamily="STKooperativ"
-                                          FontSize="20"
-                                          FontAttributes="Bold"
-                                          VerticalOptions="Center"
-                                          TextTransform="Uppercase"
-                                          TextDecorations="{Binding IsCompleted, Converter={StaticResource BoolToTextDecorationConverter}}"/>
+                                <!-- Кнопка статуса -->
+                                <Button Grid.Row="0" Grid.Column="0"
+                                       Text="{Binding StatusIcon}"
+                                       FontSize="28"
+                                       FontFamily="STKooperativ"
+                                       BackgroundColor="Transparent"
+                                       TextColor="{Binding PriorityColor}"
+                                       WidthRequest="50"
+                                       HeightRequest="50"
+                                       Padding="0"
+                                       Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MainViewModel}}, Path=ToggleCompleteCommand}"
+                                       CommandParameter="{Binding .}"/>
 
-                                    <!-- Приоритет (цветная полоса) -->
-                                    <BoxView Grid.Row="0" Grid.Column="2"
-                                            Color="{Binding PriorityColor}"
-                                            WidthRequest="8"
-                                            HeightRequest="50"
-                                            VerticalOptions="Center"
-                                            Margin="10,0,0,0"/>
+                                <!-- Заголовок -->
+                                <Label Grid.Row="0" Grid.Column="1"
+                                      Text="{Binding Title}"
+                                      FontFamily="STKooperativ"
+                                      FontSize="20"
+                                      FontAttributes="Bold"
+                                      VerticalOptions="Center"
+                                      TextTransform="Uppercase"
+                                      LineBreakMode="TailTruncation"
+                                      MaxLines="1"/>
 
-                                    <!-- Описание -->
-                                    <Label Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"
-                                          Text="{Binding Description}"
-                                          FontFamily="STKooperativ"
-                                          FontSize="14"
-                                          MaxLines="2"
-                                          LineBreakMode="TailTruncation"
-                                          Margin="0,5,0,0"
-                                          IsVisible="{Binding Description, Converter={StaticResource StringNotEmptyConverter}}"/>
+                                <!-- Приоритет (цветная полоса) -->
+                                <BoxView Grid.Row="0" Grid.Column="2"
+                                        Color="{Binding PriorityColor}"
+                                        WidthRequest="8"
+                                        HeightRequest="50"
+                                        VerticalOptions="Center"
+                                        Margin="10,0,0,0"/>
 
-                                    <!-- Дата -->
-                                    <Label Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2"
-                                          Text="{Binding DueDateFormatted}"
-                                          FontFamily="STKooperativ"
-                                          FontSize="12"
-                                          Margin="0,5,0,0"/>
+                                <!-- Описание -->
+                                <Label Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"
+                                      Text="{Binding Description}"
+                                      FontFamily="STKooperativ"
+                                      FontSize="14"
+                                      MaxLines="2"
+                                      LineBreakMode="TailTruncation"
+                                      Margin="0,5,0,0"
+                                      Opacity="0.7"/>
 
-                                    <!-- Tap gesture -->
-                                    <Grid.GestureRecognizers>
-                                        <TapGestureRecognizer 
-                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MainViewModel}}, Path=OpenTaskDetailCommand}"
-                                            CommandParameter="{Binding .}"/>
-                                    </Grid.GestureRecognizers>
-                                </Grid>
-                            </Frame>
+                                <!-- Дата -->
+                                <Label Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2"
+                                      Text="{Binding DueDateFormatted}"
+                                      FontFamily="STKooperativ"
+                                      FontSize="12"
+                                      Margin="0,5,0,0"
+                                      Opacity="0.6"/>
+
+                                <!-- Двойной тап для открытия -->
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer NumberOfTapsRequired="2"
+                                                          Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MainViewModel}}, Path=OpenTaskDetailCommand}"
+                                                          CommandParameter="{Binding .}"/>
+                                </Grid.GestureRecognizers>
+                            </Grid>
                         </SwipeView>
                     </DataTemplate>
                 </CollectionView.ItemTemplate>

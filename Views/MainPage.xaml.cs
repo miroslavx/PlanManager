@@ -13,13 +13,16 @@ public partial class MainPage : ContentPage
         BindingContext = viewModel;
         _themeService = themeService;
 
-        // Подписываемся на изменение темы
         MessagingCenter.Subscribe<SettingsViewModel>(this, "ThemeChanged", (sender) =>
         {
             ApplyTheme();
         });
 
-        // Применяем тему при загрузке
+        MessagingCenter.Subscribe<SettingsPage>(this, "ThemeChanged", (sender) =>
+        {
+            ApplyTheme();
+        });
+
         ApplyTheme();
     }
 
@@ -39,29 +42,30 @@ public partial class MainPage : ContentPage
     {
         var colors = _themeService.GetCurrentThemeColors();
 
-        // Фон страницы
         page.BackgroundColor = colors.Background;
-
-        // Шапка
         headerGrid.BackgroundColor = colors.Primary;
         headerLabel.TextColor = colors.Surface;
         settingsButton.TextColor = colors.Surface;
-
-        // CollectionView фон
         tasksCollectionView.BackgroundColor = colors.Background;
-
-        // Empty view
         emptyLabel.TextColor = colors.TextSecondary;
         emptyArrow.TextColor = colors.Primary;
-
-        // Кнопка добавления
         addButtonGrid.BackgroundColor = colors.Secondary;
         addButton.TextColor = colors.Surface;
+        refreshView.RefreshColor = colors.Primary;
+
+        if (BindingContext is MainViewModel vm)
+        {
+            foreach (var task in vm.Tasks)
+            {
+
+            }
+        }
     }
 
     protected override void OnDisappearing()
     {
         base.OnDisappearing();
         MessagingCenter.Unsubscribe<SettingsViewModel>(this, "ThemeChanged");
+        MessagingCenter.Unsubscribe<SettingsPage>(this, "ThemeChanged");
     }
 }

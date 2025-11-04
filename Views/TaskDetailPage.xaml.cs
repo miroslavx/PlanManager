@@ -12,6 +12,7 @@ public partial class TaskDetailPage : ContentPage
         InitializeComponent();
         BindingContext = viewModel;
         _themeService = themeService;
+        backButton.Command = new Command(async () => await GoBack());
 
         MessagingCenter.Subscribe<SettingsViewModel>(this, "ThemeChanged", (sender) =>
         {
@@ -19,6 +20,11 @@ public partial class TaskDetailPage : ContentPage
         });
 
         ApplyTheme();
+    }
+
+    private async Task GoBack()
+    {
+        await Shell.Current.GoToAsync("..");
     }
 
     protected override void OnAppearing()
@@ -31,16 +37,13 @@ public partial class TaskDetailPage : ContentPage
     {
         var colors = _themeService.GetCurrentThemeColors();
 
-        // Фон
         page.BackgroundColor = colors.Background;
         scrollView.BackgroundColor = colors.Background;
 
-        // Шапка
         headerGrid.BackgroundColor = colors.Primary;
         backButton.TextColor = colors.Surface;
         headerLabel.TextColor = colors.Surface;
 
-        // Фреймы
         titleFrame.BackgroundColor = colors.CardBackground;
         titleFrame.BorderColor = colors.Border;
         descFrame.BackgroundColor = colors.CardBackground;
@@ -50,28 +53,23 @@ public partial class TaskDetailPage : ContentPage
         priorityFrame.BackgroundColor = colors.CardBackground;
         priorityFrame.BorderColor = colors.Border;
 
-        // Лейблы
         titleLabel.TextColor = colors.Primary;
         descLabel.TextColor = colors.Text;
         dateLabel.TextColor = colors.Primary;
         priorityLabel.TextColor = colors.Text;
         completedLabel.TextColor = colors.Text;
 
-        // Инпуты
         titleEntry.TextColor = colors.Text;
         descEditor.TextColor = colors.Text;
         datePicker.TextColor = colors.Text;
         priorityPicker.TextColor = colors.Text;
 
-        // Чекбокс
         completedCheckbox.Color = colors.Primary;
 
-        // Декор
         decor1.Color = colors.Primary;
         decor2.Color = colors.Secondary;
         decor3.Color = colors.Primary;
 
-        // Кнопки
         saveButton.BackgroundColor = colors.Primary;
         saveButton.TextColor = colors.Surface;
         cancelButton.BackgroundColor = colors.CardBackground;

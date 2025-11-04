@@ -18,10 +18,10 @@ namespace PlanManager.ViewModels
 
         public List<string> Themes { get; } = new()
         {
-            "Constructivism",  
-            "Bauhaus",        
-            "DeStijl",          
-            "SwissDesign",     
+            "Constructivism",
+            "Bauhaus",
+            "DeStijl",
+            "Memphis",
             "DarkMode"
         };
 
@@ -45,7 +45,6 @@ namespace PlanManager.ViewModels
             {
                 SetProperty(ref _selectedTheme, value);
                 _theme.SetTheme(value);
-               
                 MessagingCenter.Send(this, "ThemeChanged");
             }
         }
