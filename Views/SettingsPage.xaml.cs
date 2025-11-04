@@ -1,6 +1,5 @@
 ﻿using PlanManager.ViewModels;
 using PlanManager.Services;
-
 namespace PlanManager.Views;
 
 public partial class SettingsPage : ContentPage
